@@ -1,0 +1,31 @@
+{
+  "name": "unhumor",
+  "version": "0.1.0",
+  "description": "Stops your coding agent from humoring you: names canonical terms, clarifies mixed-up concepts, lightly notes input typos (with per-type toggles), ignores slang, and builds a local blindspot card.",
+  "icon": "assets/icon-512.png",
+  "author": {
+    "name": "Evan-Joseph",
+    "url": "https://github.com/Evan-Joseph"
+  },
+  "license": "MIT",
+  "keywords": [
+    "unhumor",
+    "anti-sycophancy",
+    "corrective-recast",
+    "terminology",
+    "mental-model"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 && python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/unhumor_ledger.py\" session-hook || exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

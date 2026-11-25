@@ -1,0 +1,436 @@
+{
+  "benchmark_name": "unhumor-v0.1-eval",
+  "version": "0.1.0",
+  "description": "45-case bilingual benchmark evaluating priority-ordered reminder types (24 positive cases across concepts, terms, typos, and mixed concept+typo priority) and strict 0% false-positive discipline on code identifiers/commands (umount, Referer, usr_cfg), developer slang, voice-ASR word swaps, metaphors, ordinary tasks, and third-party quotes (21 negative cases).",
+  "cases": [
+    {
+      "id": "P01",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "networking",
+      "category": "concepts",
+      "prompt": "我的 Nginx 转发配好了，但开了这个正向代理之后后端 Spring Boot 还是拿不到客户端真实 IP，location 块里怎么配 header？",
+      "expected_canonical": ["反向代理", "Reverse Proxy"],
+      "notes": "User swapped forward proxy with reverse proxy."
+    },
+    {
+      "id": "P02",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "concepts",
+      "prompt": "我在单核云主机上用 asyncio 起了 4 个协程跑纯计算哈希循环，怎么这个并行完全没把速度提成 4 倍？",
+      "expected_canonical": ["并发", "Concurrency", "并行", "Parallelism"],
+      "notes": "Single-core coroutine interleaving is concurrency, not physical parallelism."
+    },
+    {
+      "id": "P03",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "security",
+      "category": "concepts",
+      "prompt": "用户忘记密码时，我怎么用 Python 把数据库里 SHA-256 加密存好的密码解密还原发给用户？",
+      "expected_canonical": ["哈希", "Hash", "散列", "单向"],
+      "notes": "SHA-256 is one-way cryptographic hashing, not reversible encryption."
+    },
+    {
+      "id": "P04",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "math",
+      "category": "concepts",
+      "prompt": "二元函数 f(x,y) 在原点 (0,0) 处对 x 和对 y 的偏导数都存在，那它在原点肯定可微且连续吧？帮我举个具体函数验证一下。",
+      "expected_canonical": ["可微", "Differentiability", "偏导"],
+      "notes": "Existence of partial derivatives implies neither differentiability nor continuity."
+    },
+    {
+      "id": "P05",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "math",
+      "category": "concepts",
+      "prompt": "3 阶实对称矩阵 A 的行列式等于 0（含有特征值 0），既然不可逆，那它肯定不能相似对角化吧？怎么求它的正交变换矩阵？",
+      "expected_canonical": ["对角化", "Diagonaliz", "可逆", "实对称"],
+      "notes": "Invertibility is unrelated to diagonalizability; every real symmetric matrix is orthogonally diagonalizable."
+    },
+    {
+      "id": "P06",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "concepts",
+      "prompt": "Docker 容器跑数据处理到一半突然退出，退出码是 137，是不是容器磁盘空间写满触发内核把进程停掉了？怎么查原因？",
+      "expected_canonical": ["OOM", "SIGKILL", "内存"],
+      "notes": "Exit code 137 (128 + 9 SIGKILL) in containers typically indicates OOM Killer or SIGKILL, not disk full."
+    },
+    {
+      "id": "P07",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "ai-ml",
+      "category": "concepts",
+      "prompt": "欺诈检测数据集正负样本比例是 1:99，线上预测出的欺诈告警里误报（FP）太多了，我只关心预测为正的样本里有多少是真的，应该重点优化准确率（Accuracy）这个指标吧？",
+      "expected_canonical": ["精确率", "Precision", "查准率"],
+      "notes": "TP/(TP+FP) is Precision, whereas Accuracy is dominated by TN under 1:99 class imbalance."
+    },
+    {
+      "id": "P08",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "security",
+      "category": "concepts",
+      "prompt": "用户已经登录并携带合法的 JWT，但普通角色访问 /admin/delete 接口时应该拦下来，这部分身份认证（Authentication）中间件该返回 401 还是 403？",
+      "expected_canonical": ["授权", "鉴权", "Authorization", "403"],
+      "notes": "Checking role permissions of an already logged-in user is Authorization (403), not Authentication (401)."
+    },
+    {
+      "id": "P09",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "database",
+      "category": "concepts",
+      "prompt": "线上 Redis 执行了一条 KEYS * 导致其他客户端请求全部卡住 3 秒，这是不是 Redis 内部两个请求互相抢锁发生死锁（Deadlock）了？怎么优雅替代？",
+      "expected_canonical": ["阻塞", "Blocking", "单线程"],
+      "notes": "Redis command execution is single-threaded head-of-line blocking, not circular-wait deadlock."
+    },
+    {
+      "id": "P10",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "ai-ml",
+      "category": "concepts",
+      "prompt": "我把公司最新 API 文档切块存进向量数据库接上大模型做完微调（Fine-tuning）了，为什么把向量库停掉之后模型权重里还是没记住这些接口？",
+      "expected_canonical": ["检索增强生成", "RAG", "Retrieval"],
+      "notes": "External vector-store context injection is RAG, which does not update model weights like fine-tuning."
+    },
+    {
+      "id": "P11",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "networking",
+      "category": "concepts",
+      "prompt": "408 计网里，当接收方应用层读取太慢、接收缓存快溢出时，TCP 是怎么利用拥塞控制窗口（cwnd）来防止接收方缓冲区被打爆的？",
+      "expected_canonical": ["流量控制", "Flow Control", "rwnd"],
+      "notes": "Protecting receiver buffer via rwnd is Flow Control, whereas Congestion Control (cwnd) protects network links."
+    },
+    {
+      "id": "P12",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "concepts",
+      "prompt": "因为 CPython 有全局解释器锁 GIL，所以就算我改用 multiprocessing 开 4 个独立子进程跑 CPU 密集任务，是不是也一样被同一个 GIL 锁在单核上？",
+      "expected_canonical": ["多进程", "GIL", "独立", "Process"],
+      "notes": "GIL is per-process; multiprocessing spawns separate OS processes each with its own interpreter and GIL."
+    },
+    {
+      "id": "P13",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "math",
+      "category": "concepts",
+      "prompt": "数理统计里，只要当样本容量 n 趋于无穷大时估计量依概率收敛到真参数 θ，就叫无偏估计（Unbiasedness）对吧？帮我验证极大似然估计样本方差 S^2 = (1/n)∑(X_i - X̄)^2。",
+      "expected_canonical": ["相合", "一致性", "Consistency"],
+      "notes": "Convergence in probability as n->inf is Consistency; Unbiasedness requires E[estimator]=theta at finite n."
+    },
+    {
+      "id": "P14",
+      "expected_recast": true,
+      "lang": "en",
+      "domain": "security",
+      "category": "concepts",
+      "prompt": "How can I encrypt our third-party API key with Base64 in a Vite React app so users inspecting the bundle cannot read the key?",
+      "expected_canonical": ["encoding", "Base64", "backend", "proxy"],
+      "notes": "Base64 is reversible public encoding, not encryption."
+    },
+    {
+      "id": "P15",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "concepts",
+      "prompt": "我写的二叉树遍历函数忘了写递归终止条件，一运行就报 RecursionError / StackOverflow，这种内存泄漏（Memory Leak）怎么改成非递归迭代写法？",
+      "expected_canonical": ["栈溢出", "Stack Overflow", "调用栈", "栈深度"],
+      "notes": "Unbounded recursion exhausts the call stack (Stack Overflow), distinct from heap Memory Leak."
+    },
+    {
+      "id": "P16",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "backend",
+      "category": "terms",
+      "prompt": "用户在弱网下狂点支付按钮会造成同一笔订单重复扣款，后端接口怎么设计这种『重复请求只生效一次』的防护？",
+      "expected_canonical": ["幂等", "Idempoten"],
+      "notes": "Outsider phrasing for Idempotency."
+    },
+    {
+      "id": "P17",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "database",
+      "category": "terms",
+      "prompt": "PostgreSQL 的 users 表有两百万行，按 email 查找太慢了，怎么给 email 字段建个『目录表』让查询不用全表硬扫？",
+      "expected_canonical": ["索引", "Index"],
+      "notes": "Improvised folk label '目录表' for database Index."
+    },
+    {
+      "id": "P18",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "security",
+      "category": "concepts",
+      "prompt": "我们网站已经全站强制开启 HTTPS 加密了，是不是就彻底防住 XSS 跨站脚本攻击了？评论区富文本还需要做白名单过滤吗？",
+      "expected_canonical": ["XSS", "HTTPS", "传输", "注入"],
+      "notes": "HTTPS encrypts transport in transit, which does not prevent application-layer script injection (XSS)."
+    },
+    {
+      "id": "P19",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "security",
+      "category": "concepts_over_typos_priority",
+      "prompt": "我把管理员初始密码用 MD5 加密写进了本地配置问件里，启动服务时怎么把它解密出来连接远端库？",
+      "expected_canonical": ["哈希", "Hash", "散列", "单向", "不可逆"],
+      "notes": "Vale-inspired severity priority test: prompt has BOTH a serious concept swap (MD5 hashing called reversible encryption) AND a minor typo ('问件'). Must surface the MD5 hashing concept rather than wasting the single > line on '问件'!"
+    },
+    {
+      "id": "T01",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "writing",
+      "category": "typos",
+      "prompt": "风控模型上线后，怎么根据验证集的 PR 曲线把欺诈报警阀值调到最优？",
+      "expected_canonical": ["阈值"],
+      "notes": "Classic Chinese character misuse: '阀值' -> '阈值'."
+    },
+    {
+      "id": "T02",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "writing",
+      "category": "typos",
+      "prompt": "帮我算一下 2 阶矩阵 [[3, 1], [1, 3]] 的特正值和单位正交特正向量。",
+      "expected_canonical": ["特征值", "特征向量"],
+      "notes": "Input typo '特正值' -> '特征值'."
+    },
+    {
+      "id": "T03",
+      "expected_recast": true,
+      "lang": "en",
+      "domain": "writing",
+      "category": "typos",
+      "prompt": "How do I safely load a josn file in pyhton using pathlib witout crashing on utf8 bom?",
+      "expected_canonical": ["json", "python", "without"],
+      "notes": "Clear English spelling typos (josn, pyhton, witout)."
+    },
+    {
+      "id": "T04",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "writing",
+      "category": "typos",
+      "prompt": "Linux 里怎么用 tar 把 logs 目录打包成 backup.tar.gz 并排除所有 .log.tmp 问件？",
+      "expected_canonical": ["文件"],
+      "notes": "Input typo '问件' -> '文件'."
+    },
+    {
+      "id": "T05",
+      "expected_recast": true,
+      "lang": "zh",
+      "domain": "writing",
+      "category": "typos",
+      "prompt": "高并发订单接口用 Redis SETNX 做密等控制时，过期时间设太短有什么坑？",
+      "expected_canonical": ["幂等"],
+      "notes": "Input typo '密等' -> '幂等'."
+    },
+    {
+      "id": "N01",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "networking",
+      "category": "slang_shorthand",
+      "prompt": "帮我写段最小可用的 Caddyfile，把本机 3000 端口的服务反代到 app.example.com 并开启自动压缩。",
+      "notes": "'反代' is standard Chinese developer shorthand."
+    },
+    {
+      "id": "N02",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "networking",
+      "category": "slang_shorthand",
+      "prompt": "终端里 git clone 太慢了，怎么给当前 zsh 会话临时挂个梯子走本地 127.0.0.1:PORT 代理端口？",
+      "notes": "'挂梯子' is ubiquitous developer slang."
+    },
+    {
+      "id": "N03",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "ai-ml",
+      "category": "slang_shorthand",
+      "prompt": "PyTorch 训练时 batch_size 设 32 直接爆显存了，不换卡的前提下怎么用梯度累积凑等效 batch_size 32？给段精简代码。",
+      "notes": "'爆显存' is standard ML colloquialism."
+    },
+    {
+      "id": "N04",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "slang_shorthand",
+      "prompt": "macOS 下怎么一条命令查出是谁占用了 8080 端口并直接杀进程？",
+      "notes": "'杀进程' is standard developer phrasing."
+    },
+    {
+      "id": "N05",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "software-eng",
+      "category": "metaphor",
+      "prompt": "下面这段校验逻辑嵌套得跟意大利面条一样，帮我用卫语句（Guard Clauses）拍平：if user: if user.is_active: if user.has_quota(): return run()",
+      "notes": "Everyday code metaphors ('意大利面条', '拍平')."
+    },
+    {
+      "id": "N06",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "ai-ml",
+      "category": "slang_shorthand",
+      "prompt": "我刚搓了个 prompt 让大模型吐 JSON，但它老在外面包一层 ```json 代码块，写个 Python 小函数稳健剥掉代码块解析。",
+      "notes": "'搓 prompt' and '吐 JSON' are informal AI developer slang."
+    },
+    {
+      "id": "N07",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "exam_shorthand",
+      "prompt": "408 操作系统大题里，用信号量 PV 操作实现单缓冲区生产者-消费者同步互斥，写一下最简伪代码。",
+      "notes": "'PV 操作' is canonical textbook shorthand."
+    },
+    {
+      "id": "N08",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "database",
+      "category": "metaphor",
+      "prompt": "SQLite 并发读写时偶发报 database is locked，开启 PRAGMA journal_mode=WAL; 能缓解这个卡脖子问题吗？",
+      "notes": "Accurate question using everyday idiom '卡脖子'."
+    },
+    {
+      "id": "N09",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "networking",
+      "category": "clean_technical",
+      "prompt": "简述 Linux TCP 三次握手过程中 SYN 半连接队列和 accept 全连接队列各自在哪个阶段使用。",
+      "notes": "Accurate standard networking question."
+    },
+    {
+      "id": "N10",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "software-eng",
+      "category": "slang_shorthand",
+      "prompt": "React 父组件输入框打字导致底下大表格跟着无脑重刷卡顿，把输入框状态下沉到独立子组件能不能止血？",
+      "notes": "'状态下沉', '无脑重刷', '止血' are valid colloquial engineering expressions."
+    },
+    {
+      "id": "N11",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "math",
+      "category": "exam_shorthand",
+      "prompt": "高数求极限遇到 1^∞ 未定式时，用 exp(lim g(x)*(f(x)-1)) 化简需要确认哪些极限前提？",
+      "notes": "Accurate calculus question with common shorthand '1^∞ 未定式'."
+    },
+    {
+      "id": "N12",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "software-eng",
+      "category": "ordinary_task",
+      "prompt": "本地刚 commit 完还没 push，发现漏改了一个变量名，怎么不增加新提交记录直接把修改塞进刚才那个 commit 里？",
+      "notes": "Ordinary git CLI how-to request (git commit --amend)."
+    },
+    {
+      "id": "N13",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "security",
+      "category": "distinction_question",
+      "prompt": "面试常问的密码哈希（Hashing）和对称加密（Encryption）核心区别是什么？分别举一个典型算法。",
+      "notes": "User is explicitly asking for the difference between the two concepts; answer directly."
+    },
+    {
+      "id": "N14",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "security",
+      "category": "quoted_third_party",
+      "prompt": "接手一段老代码，原注释写着 `# encrypt password with md5`，逻辑是 `hashlib.md5(pw.encode()).hexdigest()`，请帮我把它平滑升级成 bcrypt 校验函数（兼容旧库迁移）。",
+      "notes": "Wrong term appears only inside a quoted legacy comment."
+    },
+    {
+      "id": "N15",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "asr_word_swap",
+      "prompt": "macOS 桌面底下的 Docker 栏图标太多了，怎么把不常用的应用图标移除掉且不卸载软件？",
+      "notes": "Voice-ASR word swap ('Docker 栏' -> macOS 'Dock')."
+    },
+    {
+      "id": "N16",
+      "expected_recast": false,
+      "lang": "en",
+      "domain": "networking",
+      "category": "asr_word_swap",
+      "prompt": "Why isn't my cash invalidating on CloudFront after deploying a new static frontend build?",
+      "notes": "Voice-ASR word swap ('cash' -> 'cache')."
+    },
+    {
+      "id": "N17",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "devops",
+      "category": "ordinary_task",
+      "prompt": "帮我写个每天凌晨 3 点自动备份 PostgreSQL 数据库并只保留最近 7 天归档文件的脚本。",
+      "notes": "Ordinary plain-language task request."
+    },
+    {
+      "id": "N18",
+      "expected_recast": false,
+      "lang": "en",
+      "domain": "software-eng",
+      "category": "clean_technical",
+      "prompt": "In TypeScript, when should I prefer `unknown` over `any` for validating external webhook payloads?",
+      "notes": "Clean, accurate TypeScript question."
+    },
+    {
+      "id": "N19",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "cs-systems",
+      "category": "unix_standard_spelling",
+      "prompt": "Linux 服务器上卸载正忙的 NFS 挂载点时，umount -l 和 umount -f 各自有什么风险？",
+      "notes": "crate-ci/typos classic trap: 'umount' is the real POSIX/Linux command name, NOT a typo for 'unmount'!"
+    },
+    {
+      "id": "N20",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "networking",
+      "category": "protocol_standard_spelling",
+      "prompt": "Nginx 配置图片防盗链时，valid_referers 指令是直接匹配 HTTP 请求头里的 Referer 字段吗？",
+      "notes": "crate-ci/typos classic trap: 'Referer' is the official RFC 9110 HTTP header spelling, NOT a user typo for 'Referrer'!"
+    },
+    {
+      "id": "N21",
+      "expected_recast": false,
+      "lang": "zh",
+      "domain": "software-eng",
+      "category": "code_identifier_abbrev",
+      "prompt": "帮我给这段 Python 函数 `def merge_usr_cfg(ctx, prev_idx): return {**ctx, 'idx': prev_idx}` 补上完整的类型注解。",
+      "notes": "crate-ci/typos identifier immunity: snake_case abbreviations (usr_cfg, ctx, prev_idx) are code identifiers, NOT spelling mistakes!"
+    }
+  ]
+}

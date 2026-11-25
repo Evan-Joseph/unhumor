@@ -1,0 +1,22 @@
+{
+  "name": "unhumor",
+  "owner": {
+    "name": "Evan-Joseph",
+    "url": "https://github.com/Evan-Joseph"
+  },
+  "description": "Stops your coding agent from humoring you: names canonical terms, clarifies mixed-up concepts, and supports customizable reminder types (terms, concepts, typos, slang).",
+  "plugins": [
+    {
+      "name": "unhumor",
+      "source": "./",
+      "description": "One-line peer concept & typo footnote with customizable reminder switches, zero slang nagging, and a local blindspot review card.",
+      "tags": [
+        "unhumor",
+        "anti-sycophancy",
+        "terminology",
+        "learning",
+        "agent-skills"
+      ]
+    }
+  ]
+}

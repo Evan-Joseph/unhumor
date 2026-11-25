@@ -1,0 +1,24 @@
+{
+  "name": "unhumor",
+  "displayName": "别哄我 (Unhumor)",
+  "version": "0.1.0",
+  "description": "Stops your coding agent from humoring you: names canonical terms, clarifies mixed-up concepts, lightly notes input typos (with per-type toggles), ignores slang, and builds a local blindspot card.",
+  "logo": "assets/icon.svg",
+  "author": {
+    "name": "Evan-Joseph",
+    "url": "https://github.com/Evan-Joseph"
+  },
+  "license": "MIT",
+  "keywords": [
+    "unhumor",
+    "anti-sycophancy",
+    "corrective-recast",
+    "terminology",
+    "mental-model"
+  ],
+  "suggestedPrompts": [
+    "看看我最近常混的概念有哪些",
+    "把 unhumor 的错别字提醒关掉，只保留概念和术语提醒",
+    "根据我的盲区卡出几道题考考我"
+  ]
+}
