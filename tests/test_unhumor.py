@@ -58,7 +58,7 @@ class UnhumorPluginTests(unittest.TestCase):
             saved_no_typos = ledger.save_config(home, enabled_types=["terms", "concepts"])
             self.assertEqual(saved_no_typos["mode"], "concepts-only")
             hook_no_typos = json.loads(ledger.render_session_hook(home))["hookSpecificOutput"]["additionalContext"]
-            self.assertIn("typos (阀值, pyhton)", hook_no_typos)
+            self.assertIn("typos (阀值, 登陆)", hook_no_typos)
 
             saved_academic = ledger.save_config(home, preset="academic")
             self.assertIn("slang", saved_academic["enabled_types"])

@@ -83,16 +83,17 @@ def compile_rules_markdown(
         silent.append("lay descriptions")
 
     if "typos" in active:
-        bullets.append("has prose typos (阀值->阈值, 特正值->特征值, 密等->幂等, pyhton->python)")
+        bullets.append("has confusable typos (阀值->阈值, 特正值->特征值, 登陆->登录)")
+        silent.append("fat-finger slips (pyhton)")
     else:
-        silent.append("typos (阀值, pyhton)")
+        silent.append("typos (阀值, 登陆)")
 
     if "slang" in active:
         bullets.append("uses casual slang in formal text (爆显存->OOM)")
     else:
         silent.append("slang (反代, 爆显存, 搓 prompt, PV)")
 
-    silent.extend(["metaphors (面条)", "ordinary tasks", "diff questions", "legacy comments/logs/quotes"])
+    silent.extend(["metaphors (面条)", "ordinary tasks", "diffs", "logs/quotes"])
     clean_ignored = [w.strip() for w in (ignored_terms or []) if w.strip()][:12]
     if clean_ignored:
         silent.append("ignored (" + ", ".join(clean_ignored) + ")")
@@ -102,9 +103,10 @@ def compile_rules_markdown(
         "# Unhumor\n\n"
         "Prepend one `>` line ONLY when user's own prompt:\n"
         f"{numbered}\n\n"
-        f"Never mention, correct, or emit `>` for: {', '.join(silent)}. Unsure: silent.\n\n"
+        f"Never emit `>` for: {', '.join(silent)}. Unsure: silent.\n\n"
         "Format: top 1; ZERO 你/您/you/your in `>` (concept=subject); <=38 zh/24 en, plain `>`, "
-        "no `[...]`/emoji, **标准名 (English)** (typos: x->**y**), blank line, answer.\n"
+        "no `[...]`/emoji, **标准名 (English)** (typos: x->**y**), blank line, answer. "
+        "Log hits via unhumor skill.\n"
     )
 
 
