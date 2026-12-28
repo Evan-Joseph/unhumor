@@ -15,7 +15,7 @@ description: "Record concept and word notes to `~/.unhumor/ledger.jsonl`, displa
 
 - `concepts` (default **ON**, highest priority): swapped concepts or faulty premises (`SHA-256 加密` -> **哈希**, HTTPS vs. XSS).
 - `terms` (default **ON**): outsider descriptions missing a canonical term (`目录表` -> **索引**, `防重复扣款` -> **幂等性**).
-- `typos` (default **ON**): clear prose typos and recurring misspellings (`阀值` -> **阈值**, `特正值` -> **特征值**; ignores code identifiers/commands like `usr_cfg`, `umount`, `Referer`).
+- `typos` (default **ON**): confusable prose typos and recurring misspellings (`阀值` -> **阈值**, `特正值` -> **特征值**, `登陆` -> **登录**; skips one-off keyboard slips like `pyhton` and code identifiers like `usr_cfg`, `umount`, `Referer`).
 - `slang` (default **OFF**): casual developer slang in formal/academic writing (`爆显存` -> **OOM**).
 
 ## Path Resolution

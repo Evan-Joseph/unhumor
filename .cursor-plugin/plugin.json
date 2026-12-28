@@ -1,7 +1,7 @@
 {
   "name": "unhumor",
   "displayName": "别哄我 (Unhumor)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stops your coding agent from humoring you: names canonical terms, clarifies mixed-up concepts, and supports customizable reminder types (terms, concepts, typos, slang).",
   "author": {
     "name": "Evan-Joseph",

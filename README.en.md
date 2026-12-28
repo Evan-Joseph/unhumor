@@ -40,16 +40,16 @@ For passwords, use a salted slow hash (`Argon2id` or `bcrypt`) instead of raw `S
 
 <sub>(If a prompt has both a conceptual mix-up and a minor typo, `unhumor` follows `concepts > terms > typos` priority and surfaces only the conceptual note.)</sub>
 
-### 3. Lightly notes prose typos (`typos`) while respecting code identifiers, slang, and voice-ASR
+### 3. Lightly notes confusable typos (`typos`) while skipping fat-finger slips, code identifiers, slang, and voice-ASR
 
-**Prompt**: How do I safely load a `josn` file in `pyhton` using pathlib?
+**Prompt**: How do I configure `seperate` retry queues so we don't `recieve` duplicate events?
 
 **Reply**:
-> Spelling: `josn` -> **json**, `pyhton` -> **python**.
+> Spelling: `seperate` -> **separate**, `recieve` -> **receive**.
 
-Use `Path("data.json").read_text(encoding="utf-8-sig")` with `json.loads`: ...
+Split the queues by idempotency key and configure consumer deduplication as follows: ...
 
-<sub>(Fast typist who wants zero typo notes? Disable `typos` anytime. Inspired by `crate-ci/typos` and `harper`, `unhumor` never touches code identifiers like `usr_cfg`, standard Unix/HTTP spellings like `umount` or `Referer`, developer slang like `rev proxy` or `it OOM'd`, voice-dictation swaps like `Dock` -> `Docker` or `cache` -> `cash`, metaphors, pasted logs/comments, or ordinary asks like "write a nightly backup script".)</sub>
+<sub>(Fast typist who wants zero typo notes? Disable `typos` anytime. Inspired by `crate-ci/typos` and `harper`, `unhumor` skips obvious one-off keyboard slips like `pyhton`, code identifiers like `usr_cfg`, standard Unix/HTTP spellings like `umount` or `Referer`, developer slang like `rev proxy` or `it OOM'd`, voice-dictation swaps like `Dock` -> `Docker` or `cache` -> `cash`, metaphors, pasted logs/comments, or ordinary asks like "write a nightly backup script".)</sub>
 
 ---
 
@@ -91,7 +91,7 @@ npx skills add Evan-Joseph/unhumor -g
 | :--- | :--- | :---: |
 | `concepts` | Swapped concepts or faulty premises (`SHA-256` encryption -> **Hashing**, HTTPS vs. XSS) | ON |
 | `terms` | Outsider descriptions missing a canonical term ("stop double charges" -> **Idempotency**) | ON |
-| `typos` | Clear prose typos and recurring misspellings (`recieve` -> **receive**, `阀值` -> **阈值**) | ON |
+| `typos` | Recurring confusable typos and misspellings (`recieve` -> **receive**, `阀值` -> **阈值**; skips one-off fat-finger slips like `pyhton`) | ON |
 | `slang` | Casual shorthand in formal/academic writing (`it OOM'd` -> **Out-of-Memory**) | OFF |
 
 Adjust in plain words (*"turn off unhumor typo notes"*, *"never flag 'myword' again"*) or via CLI:
